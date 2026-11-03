@@ -1,0 +1,926 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #090b16;
+    -fx-text-fill: #f4f3fb;
+}
+
+.app-shell {
+    -fx-background-color: #090b16;
+}
+
+.sidebar {
+    -fx-background-color: #101326;
+    -fx-border-color: transparent #292e49 transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.brand-mark {
+    -fx-alignment: center;
+    -fx-background-color: linear-gradient(to bottom right, #ad5bfa, #6937cf);
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-min-width: 44px;
+    -fx-min-height: 44px;
+}
+
+.brand-name {
+    -fx-text-fill: #f4f3fb;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-line-spacing: 3px;
+}
+
+.sidebar-kicker {
+    -fx-text-fill: #8e92ad;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-text-fill: #b7bad0;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 11px 12px;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #1b1d35;
+    -fx-text-fill: white;
+}
+
+.nav-button-active {
+    -fx-background-color: linear-gradient(to right, #7839ce, #48267d);
+    -fx-text-fill: white;
+}
+
+.profile-avatar {
+    -fx-alignment: center;
+    -fx-background-color: #33234d;
+    -fx-background-radius: 22;
+    -fx-text-fill: #d7baff;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-min-width: 38px;
+    -fx-min-height: 38px;
+}
+
+.profile-name {
+    -fx-text-fill: #f1eff9;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.profile-role {
+    -fx-text-fill: #999fbb;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+.logout-button {
+    -fx-background-color: #1b1d35;
+    -fx-background-radius: 9;
+    -fx-text-fill: #d2c7e4;
+    -fx-font-size: 11px;
+    -fx-padding: 9px 12px;
+    -fx-cursor: hand;
+}
+
+.logout-button:hover {
+    -fx-background-color: #362248;
+    -fx-text-fill: white;
+}
+
+.workspace {
+    -fx-background-color: #090b16;
+}
+
+.topbar {
+    -fx-background-color: #0c0e1a;
+    -fx-border-color: transparent transparent #252943 transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.global-search {
+    -fx-background-color: #171a2d;
+    -fx-background-radius: 12;
+    -fx-border-color: #292e49;
+    -fx-border-radius: 12;
+    -fx-padding: 0 12px;
+    -fx-text-fill: #b5b6cd;
+    -fx-min-height: 40px;
+}
+
+.search-field {
+    -fx-background-color: #171a2d;
+    -fx-background-radius: 9;
+    -fx-border-color: #292e49;
+    -fx-border-radius: 9;
+    -fx-prompt-text-fill: #8187a3;
+    -fx-text-fill: #f4f3fb;
+    -fx-padding: 10px 12px;
+    -fx-max-width: 620px;
+}
+
+.global-search .search-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 8px 0;
+}
+
+.shortcut-hint {
+    -fx-text-fill: #8187a3;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 7px;
+    -fx-border-color: #343954;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.topbar-icon {
+    -fx-background-color: #191b30;
+    -fx-background-radius: 10;
+    -fx-text-fill: #c9b0f3;
+    -fx-font-size: 15px;
+    -fx-min-width: 38px;
+    -fx-min-height: 38px;
+    -fx-cursor: hand;
+}
+
+.page-scroll,
+.page-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.page-scroll {
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.section-title {
+    -fx-text-fill: #f5f3fc;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+
+.section-title.all-songs-title {
+    -fx-border-color: transparent transparent #8b4fd1 transparent;
+    -fx-border-width: 0 0 2px 0;
+    -fx-padding: 0 0 7px 0;
+}
+
+.section-description {
+    -fx-text-fill: #999fbb;
+    -fx-font-size: 12px;
+}
+
+.track-count {
+    -fx-background-color: #191b30;
+    -fx-background-radius: 9;
+    -fx-text-fill: #cbb0ff;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 10px;
+}
+
+.page-section-title {
+    -fx-text-fill: #f3f1fa;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.page-section-subtitle,
+.table-caption,
+.card-subtitle,
+.empty-description {
+    -fx-text-fill: #999fbb;
+    -fx-font-size: 11px;
+}
+
+.featured-banner {
+    -fx-background-color: #100b1b;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+.featured-hit-targets {
+    -fx-background-color: transparent;
+}
+
+.featured-hit-target {
+    -fx-background-color: transparent;
+    -fx-background-radius: 18px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 18px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.featured-hit-target:hover {
+    -fx-background-color: #dbaaff18;
+}
+
+.featured-hit-target:focused {
+    -fx-border-color: #f0caffb0;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, #b45cff66, 7, 0.2, 0, 0);
+}
+
+.featured-hit-target:armed {
+    -fx-background-color: #a34df033;
+}
+
+.music-card,
+.mix-card,
+.playlist-card,
+.stat-card,
+.table-card,
+.empty-state,
+.algorithm-intro-card,
+.algorithm-result,
+.queue-current-card,
+.playlist-summary-card {
+    -fx-background-color: #111426;
+    -fx-background-radius: 14;
+    -fx-border-color: #292e49;
+    -fx-border-radius: 14;
+    -fx-padding: 15px;
+}
+
+.music-card:hover,
+.mix-card:hover,
+.playlist-card:hover {
+    -fx-background-color: #171a2d;
+    -fx-border-color: #594078;
+}
+
+.mix-card {
+    -fx-pref-width: 180px;
+}
+
+.playlist-card {
+    -fx-pref-width: 205px;
+}
+
+.card-title {
+    -fx-text-fill: #f2f0fa;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.artwork-frame {
+    -fx-background-color: linear-gradient(to bottom right, #8248b7, #26395f);
+    -fx-background-radius: 12;
+    -fx-alignment: center;
+}
+
+.artwork-fallback {
+    -fx-text-fill: #e2c7ff;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.large-artwork {
+    -fx-background-color: linear-gradient(to bottom right, #aa4c9b, #30356d);
+    -fx-background-radius: 16;
+}
+
+.small-artwork {
+    -fx-background-radius: 8;
+}
+
+.card-artwork,
+.mix-artwork {
+    -fx-background-radius: 11;
+}
+
+.playlist-artwork {
+    -fx-background-color: linear-gradient(to bottom right, #8248b7, #26395f);
+    -fx-background-radius: 13;
+    -fx-text-fill: #d8b8ff;
+    -fx-font-size: 36px;
+}
+
+.horizontal-scroller {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.horizontal-scroller > .viewport {
+    -fx-background-color: transparent;
+}
+
+.song-table {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-table-cell-border-color: #252943;
+    -fx-padding: 0;
+}
+
+.song-table .column-header-background {
+    -fx-background-color: #171a2d;
+}
+
+.song-table .column-header,
+.song-table .filler {
+    -fx-background-color: #191b30;
+    -fx-size: 44px;
+    -fx-border-color: transparent transparent #494064 transparent;
+}
+
+.song-table .column-header .label {
+    -fx-text-fill: #e8d9ff;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+}
+
+.song-table .table-row-cell {
+    -fx-background-color: #111426;
+    -fx-cell-size: 54px;
+    -fx-text-fill: #e4dff0;
+}
+
+.song-table .table-row-cell:odd {
+    -fx-background-color: #13172a;
+}
+
+.song-table .table-row-cell:hover {
+    -fx-background-color: #1c2038;
+}
+
+.song-table .table-row-cell:hover .table-cell,
+.song-table .table-row-cell:hover .table-cell .text {
+    -fx-text-fill: #ffffff;
+    -fx-fill: #ffffff;
+}
+
+.song-table .table-row-cell:focused {
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+}
+
+.song-table .table-row-cell:focused:hover {
+    -fx-background-color: #24233f;
+}
+
+.song-table .table-row-cell:selected {
+    -fx-background-color: #34234f;
+    -fx-background-insets: 1 0;
+    -fx-border-color: #684493;
+    -fx-border-width: 1px 0;
+    -fx-text-fill: #f7f3ff;
+}
+
+.song-table .table-row-cell:selected .table-cell,
+.song-table .table-row-cell:selected .table-cell .text {
+    -fx-text-fill: #f7f3ff;
+    -fx-fill: #f7f3ff;
+}
+
+.song-table .table-row-cell:focused:selected,
+.song-table .table-row-cell:focused:selected:hover {
+    -fx-background-color: #382657;
+}
+
+.song-table .table-cell {
+    -fx-text-fill: #e5dfef;
+    -fx-font-size: 12px;
+    -fx-padding: 0 9px;
+    -fx-border-color: transparent;
+}
+
+.song-table .table-cell .text {
+    -fx-fill: #e5dfef;
+}
+
+.song-table .table-cell.song-title-cell,
+.song-table .table-cell.song-title-cell .text {
+    -fx-text-fill: #fbf9ff;
+    -fx-fill: #fbf9ff;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.song-table .table-cell.song-secondary-cell,
+.song-table .table-cell.song-secondary-cell .text {
+    -fx-text-fill: #d4cde2;
+    -fx-fill: #d4cde2;
+}
+
+.song-table .table-cell.song-id-cell,
+.song-table .table-cell.song-id-cell .text {
+    -fx-text-fill: #d2b9ff;
+    -fx-fill: #d2b9ff;
+    -fx-font-weight: bold;
+}
+
+.song-table .table-cell.song-duration-cell,
+.song-table .table-cell.song-duration-cell .text {
+    -fx-text-fill: #eee5ff;
+    -fx-fill: #eee5ff;
+    -fx-font-weight: bold;
+}
+
+.song-table .table-row-cell:selected:hover .table-cell,
+.song-table .table-row-cell:selected:hover .table-cell .text {
+    -fx-text-fill: #ffffff;
+    -fx-fill: #ffffff;
+}
+
+.song-table .placeholder .label {
+    -fx-text-fill: #b7adca;
+}
+
+.action-bar {
+    -fx-background-color: #0f1120;
+    -fx-border-color: #252943 transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.all-songs-table-card {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-radius: 0;
+    -fx-padding: 0 2px;
+}
+
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #a34df0, #7136d1);
+    -fx-background-radius: 9;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 14px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover,
+.player-primary:hover {
+    -fx-background-color: #b36aff;
+}
+
+.secondary-button,
+.control-button {
+    -fx-background-color: #1c2035;
+    -fx-background-radius: 9;
+    -fx-text-fill: #d9d4e7;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 9px 12px;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover,
+.control-button:hover {
+    -fx-background-color: #30214c;
+    -fx-text-fill: white;
+}
+
+.row-action-button,
+.like-button,
+.player-control,
+.player-utility-control {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cdb3f3;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-min-width: 28px;
+    -fx-min-height: 28px;
+    -fx-padding: 3px;
+    -fx-cursor: hand;
+}
+
+.row-action-button:hover,
+.like-button:hover,
+.player-control:hover,
+.player-utility-control:hover {
+    -fx-background-color: #30214c;
+    -fx-background-radius: 8;
+}
+
+.row-action-button.liked,
+.like-button.liked {
+    -fx-text-fill: #ff3b4f;
+}
+
+.row-action-button.liked:hover,
+.like-button.liked:hover {
+    -fx-background-color: #44202c;
+    -fx-text-fill: #ff6575;
+}
+
+.player-primary {
+    -fx-background-color: linear-gradient(to bottom right, #a34df0, #7136d1);
+    -fx-background-radius: 22;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-cursor: hand;
+}
+
+.text-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cba7ff;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 2px;
+    -fx-cursor: hand;
+}
+
+.persistent-player {
+    -fx-background-color: #111426;
+    -fx-border-color: #49315e transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.player-track {
+    -fx-min-width: 320px;
+}
+
+.current-track-title {
+    -fx-text-fill: #f4f3fb;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.current-track-details,
+.player-audio-note,
+.muted-note {
+    -fx-text-fill: #999fbb;
+    -fx-font-size: 9px;
+}
+
+.now-playing-panel {
+    -fx-background-color: #101326;
+    -fx-border-color: transparent transparent transparent #292e49;
+    -fx-border-width: 0 0 0 1px;
+}
+
+.now-panel-heading {
+    -fx-text-fill: #999fbb;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.now-playing-title {
+    -fx-text-fill: #f4f3fb;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.now-playing-artist {
+    -fx-text-fill: #d8d1e7;
+    -fx-font-size: 13px;
+}
+
+.now-playing-duration {
+    -fx-text-fill: #ded4ef;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.player-progress {
+    -fx-accent: #a34df0;
+    -fx-pref-height: 4px;
+}
+
+.queue-preview-title {
+    -fx-text-fill: #e5e0ef;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.queue-preview-artist {
+    -fx-text-fill: #8e92ad;
+    -fx-font-size: 9px;
+}
+
+.shortcut-hint,
+.table-caption {
+    -fx-font-size: 9px;
+}
+
+.stat-card {
+    -fx-padding: 17px;
+    -fx-pref-width: 145px;
+}
+
+.stat-card > .label:first-child {
+    -fx-text-fill: #999fbb;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+.stat-value {
+    -fx-text-fill: #d1aaff;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+
+.empty-state {
+    -fx-padding: 24px;
+}
+
+.empty-title {
+    -fx-text-fill: #efebf7;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.algorithm-intro-card {
+    -fx-alignment: center-left;
+}
+
+.algorithm-mark {
+    -fx-text-fill: #cba7ff;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.algorithm-result {
+    -fx-text-fill: #d6c6ee;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 11px;
+    -fx-line-spacing: 4px;
+}
+
+.admin-stats {
+    -fx-text-fill: #cdb3f3;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 10px;
+    -fx-background-color: #191b30;
+    -fx-background-radius: 8;
+}
+
+.playlist-selector,
+.combo-box {
+    -fx-background-color: #171a2d;
+    -fx-background-radius: 9;
+    -fx-border-color: #292e49;
+    -fx-border-radius: 9;
+    -fx-text-fill: #f4f3fb;
+}
+
+.combo-box .list-cell,
+.playlist-selector .list-cell {
+    -fx-text-fill: #f4f3fb;
+    -fx-background-color: #171a2d;
+}
+
+.auth-scene {
+    -fx-background-color: #090710;
+}
+
+.auth-panel-host {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.auth-panel-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.auth-panel-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.auth-panel-scroll .corner {
+    -fx-background-color: transparent;
+}
+
+.auth-panel-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 9px;
+}
+
+.auth-panel-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #56416f;
+    -fx-background-radius: 6;
+}
+
+.auth-card {
+    -fx-background-color: linear-gradient(to bottom right, #191326ed, #100e1be8);
+    -fx-background-radius: 22;
+    -fx-border-color: #a86bf077;
+    -fx-border-radius: 22;
+    -fx-padding: 28px;
+    -fx-spacing: 14px;
+    -fx-effect: dropshadow(gaussian, #05030dcc, 28, 0.2, 0, 12);
+}
+
+.auth-card .auth-title {
+    -fx-font-size: 25px;
+}
+
+.auth-card .auth-submit,
+.auth-card .primary-button,
+.auth-card .auth-secondary,
+.auth-card .secondary-button {
+    -fx-max-width: Infinity;
+}
+
+.auth-title {
+    -fx-text-fill: #f5f3fc;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+
+.auth-subtitle {
+    -fx-text-fill: #a4a1bb;
+    -fx-font-size: 12px;
+    -fx-padding: 0 0 8px;
+}
+
+.auth-field-label {
+    -fx-text-fill: #cbb0ff;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+.auth-input,
+.auth-password-wrap .text-field,
+.auth-password-wrap .password-field {
+    -fx-background-color: #1a1d31;
+    -fx-background-radius: 10;
+    -fx-border-color: #343854;
+    -fx-border-radius: 10;
+    -fx-padding: 12px 14px;
+    -fx-text-fill: #f4f3fb;
+    -fx-prompt-text-fill: #858aa5;
+    -fx-pref-height: 46px;
+}
+
+.auth-input:focused,
+.auth-password-wrap .text-field:focused,
+.auth-password-wrap .password-field:focused {
+    -fx-border-color: #ad68f3;
+    -fx-effect: dropshadow(gaussian, #9148ed33, 10, 0.1, 0, 0);
+}
+
+.auth-reveal {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cba7ff;
+    -fx-font-size: 10px;
+    -fx-cursor: hand;
+}
+
+.auth-submit {
+    -fx-background-color: linear-gradient(to right, #9148ed, #713bd1);
+    -fx-background-radius: 11;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 13px 18px;
+    -fx-pref-height: 46px;
+    -fx-cursor: hand;
+}
+
+.auth-submit:hover {
+    -fx-background-color: linear-gradient(to right, #a75aff, #8146e4);
+    -fx-effect: dropshadow(gaussian, #9148ed66, 14, 0.15, 0, 3);
+}
+
+.auth-secondary {
+    -fx-background-color: #20223a;
+    -fx-background-radius: 11;
+    -fx-border-color: #3a3554;
+    -fx-border-radius: 11;
+    -fx-text-fill: #d8c6f4;
+    -fx-padding: 12px 18px;
+    -fx-pref-height: 44px;
+    -fx-cursor: hand;
+}
+
+.auth-secondary:hover {
+    -fx-background-color: #2b2543;
+}
+
+.auth-message {
+    -fx-text-fill: #c4b8db;
+    -fx-font-size: 11px;
+}
+
+.volume-control {
+    -fx-padding: 5px 8px;
+    -fx-background-color: #171a2d;
+    -fx-background-radius: 10px;
+    -fx-border-color: #292e49;
+    -fx-border-radius: 10px;
+}
+
+.volume-icon {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #d2b5ff;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-min-width: 28px;
+    -fx-min-height: 28px;
+    -fx-padding: 3px;
+}
+
+.volume-icon:hover {
+    -fx-background-color: #30214c;
+    -fx-text-fill: white;
+}
+
+.volume-icon:focused {
+    -fx-effect: dropshadow(gaussian, #ad68f3, 7, 0.25, 0, 0);
+}
+
+.volume-slider {
+    -fx-accent: #a34df0;
+}
+
+.volume-slider .track {
+    -fx-background-color: #38354d;
+    -fx-background-radius: 4px;
+    -fx-pref-height: 4px;
+}
+
+.volume-slider .thumb {
+    -fx-background-color: #d6a5ff;
+    -fx-background-radius: 8px;
+    -fx-pref-width: 12px;
+    -fx-pref-height: 12px;
+}
+
+.volume-percent {
+    -fx-text-fill: #cdb3f3;
+    -fx-font-size: 9px;
+    -fx-min-width: 30px;
+}
+
+.auth-card .text-field,
+.auth-card .password-field {
+    -fx-max-width: Infinity;
+}
+
+.status-label {
+    -fx-text-fill: #8e92ad;
+    -fx-font-size: 10px;
+    -fx-padding: 0 2px;
+}
+
+.dialog-pane {
+    -fx-background-color: #111426;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: #e7e2f0;
+}
+
+.dialog-pane .text-field,
+.dialog-pane .password-field {
+    -fx-background-color: #1a1d31;
+    -fx-text-fill: #f4f3fb;
+    -fx-prompt-text-fill: #8e92ad;
+}
+
+.themed-dialog {
+    -fx-background-color: #111426;
+    -fx-border-color: #42345f;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 20px;
+}
+
+.logout-dialog-content {
+    -fx-padding: 8px 10px;
+    -fx-min-width: 360px;
+}
+
+.logout-dialog-title {
+    -fx-text-fill: #f4f3fb;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+.logout-dialog-message {
+    -fx-text-fill: #a9a7bf;
+    -fx-font-size: 12px;
+    -fx-wrap-text: true;
+}
+
+.danger-button {
+    -fx-background-color: linear-gradient(to right, #9148ed, #713bd1);
+    -fx-background-radius: 9;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 9px 16px;
+    -fx-cursor: hand;
+}

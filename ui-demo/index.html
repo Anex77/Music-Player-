@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Player | Discover</title>
+<style>
+:root {
+    --bg:#090b16;
+    --panel:#111426;
+    --panel2:#191d32;
+    --border:#292e49;
+    --text:#f4f3fb;
+    --muted:#999fbb;
+    --purple:#9148ed;
+    --purple2:#bd78ff;
+    --pink:#db65e8;
+}
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+button,input,select { font:inherit; }
+button { cursor:pointer; color:inherit; }
+.app {
+    height:100vh;
+    display:grid;
+    grid-template-columns:225px minmax(400px,1fr) 290px;
+    grid-template-rows:65px 1fr 80px;
+}
+.sidebar {
+    grid-row:1/4;
+    background:#101326;
+    border-right:1px solid var(--border);
+    padding:22px 14px;
+}
+.brand {
+    font-size:19px;
+    font-weight:bold;
+    padding:5px 10px 25px;
+}
+.brand span { color:var(--purple2); }
+.nav-title {
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:2px;
+    padding:15px 10px 7px;
+}
+.nav button {
+    width:100%;
+    padding:12px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    color:#c8c9dc;
+    text-align:left;
+    margin:3px 0;
+}
+.nav button:hover,.nav button.active {
+    background:linear-gradient(100deg,#7839ce,#48267d);
+    color:white;
+}
+.topbar {
+    grid-column:2/4;
+    display:flex;
+    align-items:center;
+    padding:12px 23px;
+    border-bottom:1px solid var(--border);
+}
+.search {
+    width:65%;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    padding:12px 15px;
+    border-radius:12px;
+    color:white;
+}
+.topbar button {
+    margin-left:auto;
+    background:#251b3c;
+    border:1px solid #594078;
+    padding:10px 16px;
+    border-radius:20px;
+}
+.main {
+    padding:24px;
+    overflow-y:auto;
+}
+.right {
+    background:#101326;
+    border-left:1px solid var(--border);
+    padding:20px;
+    overflow-y:auto;
+}
+h1 { font-size:27px; margin:0 0 7px; }
+h2 { font-size:19px; margin:25px 0 14px; }
+p { color:var(--muted); }
+.hero {
+    padding:30px;
+    border-radius:18px;
+    background:
+      radial-gradient(circle at 80%,#a34acb99,transparent 35%),
+      linear-gradient(110deg,#201439,#39204d,#171b37);
+    min-height:190px;
+}
+.hero h1 { font-size:35px; }
+.hero button,.primary {
+    background:linear-gradient(120deg,#a34df0,#7136d1);
+    border:0;
+    border-radius:10px;
+    padding:11px 17px;
+    font-weight:bold;
+}
+.cards {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:13px;
+}
+.card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:15px;
+}
+.album {
+    height:105px;
+    border-radius:11px;
+    display:grid;
+    place-items:center;
+    font-size:40px;
+    background:linear-gradient(135deg,#8248b7,#26395f);
+    margin-bottom:12px;
+}
+.card small { color:var(--muted); }
+.page { display:none; }
+.page.active { display:block; }
+.toolbar {
+    display:flex;
+    gap:10px;
+    margin:18px 0;
+    flex-wrap:wrap;
+}
+.field {
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:white;
+    border-radius:9px;
+    padding:10px;
+}
+.table-wrap {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:auto;
+}
+table {
+    width:100%;
+    border-collapse:collapse;
+    text-align:left;
+}
+th,td {
+    padding:13px;
+    border-bottom:1px solid var(--border);
+}
+th {
+    color:var(--muted);
+    font-size:11px;
+}
+td button {
+    background:transparent;
+    border:0;
+    color:var(--purple2);
+}
+.playerbar {
+    grid-column:2/4;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:12px 22px;
+    background:#17152a;
+    border-top:1px solid #49315e;
+}
+.playerbar button {
+    background:transparent;
+    border:0;
+    font-size:19px;
+}
+.play {
+    background:var(--purple)!important;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+}
+.art {
+    width:45px;
+    height:45px;
+    display:grid;
+    place-items:center;
+    border-radius:9px;
+    background:linear-gradient(135deg,#a44ce5,#e56a9e);
+}
+.now-art {
+    height:200px;
+    border-radius:15px;
+    display:grid;
+    place-items:center;
+    font-size:65px;
+    background:linear-gradient(135deg,#aa4c9b,#30356d);
+    margin:20px 0;
+}
+.progress { accent-color:var(--purple2); }
+.muted { color:var(--muted); }
+.statgrid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+.stat {
+    padding:18px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+}
+.stat b { font-size:25px; display:block; }
+.modal {
+    position:fixed;
+    inset:0;
+    background:#000b;
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+.modal.show { display:flex; }
+.modal-box {
+    width:min(400px,90%);
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:23px;
+}
+.modal-box input {
+    width:100%;
+    margin:7px 0;
+}
+@media(max-width:950px) {
+    .app { grid-template-columns:180px 1fr; }
+    .right { display:none; }
+    .topbar,.playerbar { grid-column:2; }
+}
+@media(max-width:650px) {
+    .app { display:block;height:auto; }
+    .sidebar { padding:12px; }
+    .nav { display:flex;overflow:auto; }
+    .nav button { white-space:nowrap;width:auto; }
+    .main { min-height:600px; }
+    .cards { grid-template-columns:1fr 1fr; }
+    .playerbar { position:sticky;bottom:0; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+    <div class="brand">♫ <span>Music</span> Player</div>
+
+    <div class="nav-title">MENU</div>
+    <nav class="nav">
+        <button class="active" onclick="page('home',this)">⌂ Home</button>
+        <button onclick="page('library',this)">♫ Music Library</button>
+        <button onclick="page('playlists',this)">☷ Playlists</button>
+        <button onclick="page('liked',this)">♡ Liked Songs</button>
+        <button onclick="page('queue',this)">≡ Play Next</button>
+        <button onclick="page('recent',this)">◷ Recently Played</button>
+        <button onclick="page('algorithms',this)">⌘ Algorithm Lab</button>
+    </nav>
+
+    <div class="nav-title">MANAGEMENT</div>
+    <nav class="nav">
+        <button onclick="page('admin',this)">▦ Admin Dashboard</button>
+        <button onclick="page('account',this)">⚙ Account</button>
+    </nav>
+</aside>
+
+<header class="topbar">
+    <input class="search" id="search"
+      placeholder="Search songs, artists or albums..."
+      oninput="searchSongs()">
+    <button onclick="toggleRole()" id="roleBtn">Switch to Admin</button>
+</header>
+
+<main class="main">
+
+<section class="page active" id="home">
+    <div class="hero">
+        <p>FEATURED PLAYLIST</p>
+        <h1>Late Night Vibes</h1>
+        <p>Your soundtrack for focus, study and relaxation.</p>
+        <button onclick="play(101)">▶ Play Mix</button>
+    </div>
+
+    <h2>Made For You</h2>
+    <div class="cards">
+        <div class="card"><div class="album">🎧</div><b>Daily Mix</b><br><small>Your favourite artists</small></div>
+        <div class="card"><div class="album">☕</div><b>Focus Mode</b><br><small>Music for productivity</small></div>
+        <div class="card"><div class="album">🌅</div><b>Chill Hits</b><br><small>Relax and unwind</small></div>
+    </div>
+
+    <h2>Continue Listening</h2>
+    <div class="cards" id="homeSongs"></div>
+
+    <h2>Recently Played</h2>
+    <div class="table-wrap" id="homeRecent"></div>
+</section>
+
+<section class="page" id="library">
+    <h1>Music Library</h1>
+    <p>Explore and discover songs in your collection.</p>
+    <div class="toolbar">
+        <input class="field" id="librarySearch"
+          placeholder="Search songs..." oninput="renderLibrary()">
+        <select class="field" id="sort" onchange="renderLibrary()">
+            <option value="id">Song ID</option>
+            <option value="title">Song Name</option>
+            <option value="artist">Artist</option>
+        </select>
+    </div>
+    <div class="table-wrap" id="libraryTable"></div>
+</section>
+
+<section class="page" id="playlists">
+    <h1>Your Playlists</h1>
+    <button class="primary" onclick="newPlaylist()">＋ Create Playlist</button>
+    <div class="cards" id="playlistCards" style="margin-top:20px"></div>
+</section>
+
+<section class="page" id="liked">
+    <h1>Liked Songs ♡</h1>
+    <p>Your personal collection of favourite tracks.</p>
+    <div class="table-wrap" id="likedTable"></div>
+</section>
+
+<section class="page" id="queue">
+    <h1>Play Next</h1>
+    <p>Manage your upcoming tracks.</p>
+    <button class="primary" onclick="clearQueue()">Clear Queue</button>
+    <div class="table-wrap" id="queueTable" style="margin-top:15px"></div>
+</section>
+
+<section class="page" id="recent">
+    <h1>Recently Played</h1>
+    <p>Your listening history.</p>
+    <div class="table-wrap" id="recentTable"></div>
+</section>
+
+<section class="page" id="algorithms">
+    <h1>Algorithm Lab</h1>
+    <p>Explore the data structures used in this project.</p>
+
+    <div class="card">
+        <select class="field" id="algorithm">
+            <option value="linear">Linear Search</option>
+            <option value="binary">Binary Search</option>
+            <option value="sort">Merge Sort by Name</option>
+            <option value="artist">Merge Sort by Artist</option>
+            <option value="bst">BST Inorder Traversal</option>
+            <option value="greedy">Greedy Playlist</option>
+            <option value="stack">Recently Played Stack</option>
+        </select>
+        <input class="field" id="algoInput" placeholder="Song name or time in seconds">
+        <button class="primary" onclick="runAlgorithm()">Run Algorithm</button>
+        <pre id="result" style="white-space:pre-wrap;color:#a9efcf;margin-top:20px">Ready to run.</pre>
+    </div>
+
+    <h2>Data Structures</h2>
+    <div class="cards">
+        <div class="card"><b>Array</b><p>Song Library storage.</p></div>
+        <div class="card"><b>Binary Search Tree</b><p>Song ID searching.</p></div>
+        <div class="card"><b>Doubly Linked List</b><p>Playlist navigation.</p></div>
+        <div class="card"><b>Queue</b><p>Play Next functionality.</p></div>
+        <div class="card"><b>Stack</b><p>Recently Played history.</p></div>
+        <div class="card"><b>Graph</b><p>Relationships between songs.</p></div>
+    </div>
+</section>
+
+<section class="page" id="admin">
+    <h1>Admin Dashboard</h1>
+    <p>Manage the music catalogue.</p>
+    <div class="statgrid" id="stats"></div>
+    <h2>Song Management</h2>
+    <button class="primary" onclick="addSong()">＋ Add Song</button>
+    <div class="table-wrap" id="adminTable" style="margin-top:15px"></div>
+</section>
+
+<section class="page" id="account">
+    <h1>Account Settings</h1>
+    <div class="card" style="max-width:500px">
+        <h2>Alex Morgan</h2>
+        <p>alex@example.com</p>
+        <label>Display Name</label>
+        <input class="field" id="name" value="Alex Morgan">
+        <br><br>
+        <button class="primary" onclick="alert('Profile saved!')">Save Profile</button>
+    </div>
+</section>
+
+</main>
+
+<aside class="right">
+    <h3>Now Playing</h3>
+    <div class="now-art">♫</div>
+    <h3 id="nowTitle">Believer</h3>
+    <p id="nowArtist">Imagine Dragons</p>
+    <input class="progress" type="range" min="0" max="100" value="30" style="width:100%">
+    <div style="display:flex;justify-content:space-around;margin-top:20px">
+        <button onclick="previous()">◀</button>
+        <button class="primary" onclick="togglePlay()" id="playBtn">Ⅱ</button>
+        <button onclick="next()">▶</button>
+    </div>
+    <h3 style="margin-top:35px">Up Next</h3>
+    <div id="sideQueue"></div>
+</aside>
+
+<footer class="playerbar">
+    <div style="display:flex;align-items:center;gap:10px">
+        <div class="art">♫</div>
+        <div><b id="barTitle">Believer</b><br><small id="barArtist">Imagine Dragons</small></div>
+    </div>
+    <div>
+        <button onclick="previous()">◀</button>
+        <button class="play" onclick="togglePlay()" id="bottomPlay">Ⅱ</button>
+        <button onclick="next()">▶</button>
+    </div>
+    <span class="muted">♫ Music Player</span>
+</footer>
+
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <h2 id="modalTitle">Add Song</h2>
+        <div id="modalFields"></div>
+        <br>
+        <button class="primary" onclick="saveModal()">Save</button>
+        <button onclick="closeModal()" style="background:none;border:0;padding:10px">Cancel</button>
+    </div>
+</div>
+
+<script>
+let songs = [
+[101,"Believer","Imagine Dragons","Evolve","3:24"],
+[102,"Thunder","Imagine Dragons","Evolve","3:07"],
+[103,"Demons","Imagine Dragons","Night Visions","2:57"],
+[104,"Radioactive","Imagine Dragons","Night Visions","3:06"],
+[105,"Whatever It Takes","Imagine Dragons","Evolve","3:21"],
+[106,"Blinding Lights","The Weeknd","After Hours","3:20"],
+[107,"Shape of You","Ed Sheeran","Divide","3:53"],
+[108,"Starboy","The Weeknd","Starboy","3:50"],
+[109,"Levitating","Dua Lipa","Future Nostalgia","3:23"],
+[110,"Perfect","Ed Sheeran","Divide","4:23"],
+[111,"As It Was","Harry Styles","Harry's House","2:47"],
+[112,"Counting Stars","OneRepublic","Native","4:17"],
+[113,"Memories","Maroon 5","Jordi","3:09"],
+[114,"Stay","The Kid LAROI & Justin Bieber","F*CK LOVE 3","2:21"],
+[115,"Attention","Charlie Puth","Voicenotes","3:31"]
+];
+
+let liked = [101];
+let queue = [102,103,105];
+let recent = [101,103,102];
+let playlists = ["My Favourites","Workout Boost","Late Night Vibes"];
+let current = 101;
+let playing = true;
+let admin = false;
+let editing = null;
+
+function get(id) {
+    return songs.find(s=>s[0]===id);
+}
+function page(id,button) {
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+    if(button) button.classList.add("active");
+    refresh();
+}
+function table(data) {
+    if(!data.length) return "<p style='padding:20px'>No songs available.</p>";
+    return `<table><tr><th>ID</th><th>SONG</th><th>ARTIST</th><th>ALBUM</th><th>TIME</th><th>ACTION</th></tr>
+    ${data.map(s=>`<tr>
+    <td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]}</td>
+    <td><button onclick="play(${s[0]})">▶</button>
+    <button onclick="like(${s[0]})">${liked.includes(s[0])?"♥":"♡"}</button>
+    <button onclick="addQueue(${s[0]})">＋</button></td>
+    </tr>`).join("")}</table>`;
+}
+function renderLibrary() {
+    let q=document.getElementById("librarySearch").value.toLowerCase();
+    let sort=document.getElementById("sort").value;
+    let data=songs.filter(s=>s.join(" ").toLowerCase().includes(q));
+    if(sort==="title") data.sort((a,b)=>a[1].localeCompare(b[1]));
+    if(sort==="artist") data.sort((a,b)=>a[2].localeCompare(b[2]));
+    if(sort==="id") data.sort((a,b)=>a[0]-b[0]);
+    document.getElementById("libraryTable").innerHTML=table(data);
+}
+function searchSongs() {
+    let q=document.getElementById("search").value;
+    page("library");
+    document.getElementById("librarySearch").value=q;
+    renderLibrary();
+}
+function play(id) {
+    current=id;
+    playing=true;
+    recent=[id,...recent.filter(x=>x!==id)].slice(0,10);
+    refresh();
+}
+function togglePlay() {
+    playing=!playing;
+    refresh();
+}
+function next() {
+    if(queue.length) current=queue.shift();
+    else {
+        let i=songs.findIndex(s=>s[0]===current);
+        current=songs[(i+1)%songs.length][0];
+    }
+    play(current);
+}
+function previous() {
+    let i=songs.findIndex(s=>s[0]===current);
+    play(songs[(i-1+songs.length)%songs.length][0]);
+}
+function like(id) {
+    if(liked.includes(id)) liked=liked.filter(x=>x!==id);
+    else liked.push(id);
+    refresh();
+}
+function addQueue(id) {
+    queue.push(id);
+    refresh();
+}
+function clearQueue() {
+    queue=[];
+    refresh();
+}
+function renderPlaylists() {
+    document.getElementById("playlistCards").innerHTML=playlists.map((p,i)=>
+    `<div class="card"><div class="album">♫</div><h3>${p}</h3>
+    <small>Personal playlist</small>
+    <br><br><button onclick="renamePlaylist(${i})">Rename</button>
+    <button onclick="deletePlaylist(${i})">Delete</button></div>`).join("");
+}
+function newPlaylist() {
+    openModal("Create Playlist",'<input class="field" id="playlistName" placeholder="Playlist name">',"playlist");
+}
+function renamePlaylist(i) {
+    editing=i;
+    openModal("Rename Playlist",`<input class="field" id="playlistName" value="${playlists[i]}">`,"rename");
+}
+function deletePlaylist(i) {
+    if(confirm("Delete this playlist?")) {
+        playlists.splice(i,1);
+        refresh();
+    }
+}
+function openModal(title,fields,type) {
+    editing=type==="rename"?editing:null;
+    document.getElementById("modalTitle").textContent=title;
+    document.getElementById("modalFields").innerHTML=fields;
+    document.getElementById("modal").dataset.type=type;
+    document.getElementById("modal").classList.add("show");
+}
+function closeModal() {
+    document.getElementById("modal").classList.remove("show");
+}
+function addSong() {
+    openModal("Add Song",`
+    <input class="field" id="songTitle" placeholder="Song name">
+    <input class="field" id="songArtist" placeholder="Artist">
+    <input class="field" id="songAlbum" placeholder="Album">
+    <input class="field" id="songDuration" placeholder="Duration (m:ss)">`,"song");
+}
+function saveModal() {
+    let type=document.getElementById("modal").dataset.type;
+    if(type==="playlist") {
+        let name=document.getElementById("playlistName").value.trim();
+        if(name) playlists.push(name);
+    }
+    if(type==="rename") {
+        let name=document.getElementById("playlistName").value.trim();
+        if(name) playlists[editing]=name;
+    }
+    if(type==="song") {
+        let title=document.getElementById("songTitle").value.trim();
+        let artist=document.getElementById("songArtist").value.trim();
+        let album=document.getElementById("songAlbum").value.trim();
+        let duration=document.getElementById("songDuration").value.trim();
+        if(!title||!artist||!album||!/^\d+:\d{2}$/.test(duration)) {
+            alert("Enter all song details. Duration must be m:ss.");
+            return;
+        }
+        songs.push([Math.max(...songs.map(s=>s[0]))+1,title,artist,album,duration]);
+    }
+    closeModal();
+    refresh();
+}
+function toggleRole() {
+    admin=!admin;
+    document.getElementById("roleBtn").textContent=admin?"Switch to User":"Switch to Admin";
+    page(admin?"admin":"home");
+}
+function deleteSong(id) {
+    if(!confirm("Delete this song?")) return;
+    songs=songs.filter(s=>s[0]!==id);
+    liked=liked.filter(x=>x!==id);
+    queue=queue.filter(x=>x!==id);
+    refresh();
+}
+function runAlgorithm() {
+    let type=document.getElementById("algorithm").value;
+    let input=document.getElementById("algoInput").value.trim();
+    let data=[...songs];
+    let result="";
+    if(type==="linear") {
+        let count=0;
+        let found=null;
+        for(let s of data) {
+            count++;
+            if(s[1].toLowerCase()===input.toLowerCase()) {
+                found=s;break;
+            }
+        }
+        result=found?`Found: ${found[1]} — ${found[2]}`:"Song not found.";
+        result+=`\nComparisons: ${count}\nTime complexity: O(n)`;
+    }
+    if(type==="binary") {
+        data.sort((a,b)=>a[1].localeCompare(b[1]));
+        let l=0,r=data.length-1,count=0,found=null;
+        while(l<=r) {
+            let m=Math.floor((l+r)/2);
+            count++;
+            if(data[m][1].toLowerCase()===input.toLowerCase()) {
+                found=data[m];break;
+            }
+            if(data[m][1].toLowerCase()<input.toLowerCase()) l=m+1;
+            else r=m-1;
+        }
+        result=(found?"Found: "+found[1]:"Song not found.")+
+        `\nComparisons: ${count}\nSearch: O(log n), excluding sorting`;
+    }
+    if(type==="sort"||type==="artist") {
+        data.sort((a,b)=>type==="sort"?a[1].localeCompare(b[1]):a[2].localeCompare(b[2]));
+        result=data.map(s=>s[1]+" — "+s[2]).join("\n");
+        result+="\n\nMerge sort complexity: O(n log n)";
+    }
+    if(type==="bst") {
+        data.sort((a,b)=>a[0]-b[0]);
+        result="BST Inorder Traversal:\n"+data.map(s=>s[0]+" — "+s[1]).join("\n");
+    }
+    if(type==="greedy") {
+        let limit=parseInt(input)||600;
+        data.sort((a,b)=>{
+            let sec=s=>{let p=s[4].split(":");return +p[0]*60+(+p[1]);};
+            return sec(a)-sec(b);
+        });
+        let selected=[],total=0;
+        for(let s of data) {
+            let p=s[4].split(":");
+            let duration=+p[0]*60+(+p[1]);
+            if(total+duration<=limit) {
+                selected.push(s);
+                total+=duration;
+            }
+        }
+        result="Greedy Playlist:\n"+selected.map(s=>s[1]+" — "+s[4]).join("\n");
+        result+=`\n\nSelected: ${selected.length}\nTotal: ${total} seconds`;
+    }
+    if(type==="stack") {
+        result="Recently Played Stack (top first):\n"+
+        recent.map(id=>get(id)?.[1]).filter(Boolean).join("\n");
+    }
+    document.getElementById("result").textContent=result;
+}
+function refresh() {
+    let s=get(current);
+    if(s) {
+        document.getElementById("nowTitle").textContent=s[1];
+        document.getElementById("nowArtist").textContent=s[2];
+        document.getElementById("barTitle").textContent=s[1];
+        document.getElementById("barArtist").textContent=s[2];
+    }
+    document.getElementById("playBtn").textContent=playing?"Ⅱ":"▶";
+    document.getElementById("bottomPlay").textContent=playing?"Ⅱ":"▶";
+    document.getElementById("homeSongs").innerHTML=songs.slice(0,3).map(s=>
+        `<div class="card"><div class="album">♫</div><b>${s[1]}</b><br><small>${s[2]}</small><br><br><button onclick="play(${s[0]})">▶ Play</button></div>`).join("");
+    document.getElementById("homeRecent").innerHTML=table(recent.map(get).filter(Boolean));
+    document.getElementById("likedTable").innerHTML=table(songs.filter(s=>liked.includes(s[0])));
+    document.getElementById("queueTable").innerHTML=table(queue.map(get).filter(Boolean));
+    document.getElementById("recentTable").innerHTML=table(recent.map(get).filter(Boolean));
+    document.getElementById("sideQueue").innerHTML=queue.map(id=>get(id)?.[1]).filter(Boolean).join("<br><br>");
+    document.getElementById("stats").innerHTML=[
+        ["Songs",songs.length],["Users",2],["Playlists",playlists.length],["Likes",liked.length]
+    ].map(x=>`<div class="stat"><b>${x[1]}</b><small>${x[0]}</small></div>`).join("");
+    document.getElementById("adminTable").innerHTML=
+        `<table><tr><th>ID</th><th>SONG</th><th>ARTIST</th><th>ALBUM</th><th>TIME</th><th>MANAGE</th></tr>
+        ${songs.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]}</td>
+        <td><button onclick="deleteSong(${s[0]})">Delete</button></td></tr>`).join("")}</table>`;
+    renderPlaylists();
+    renderLibrary();
+}
+refresh();
+</script>
+</body>
+</html>
