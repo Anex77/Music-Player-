@@ -83,13 +83,13 @@ mvn test
 mvn javafx:run
 ```
 
-The application requires MySQL Server 8 and the `music_player_db` database. `mvn test` does not require MySQL. For the first run, either allow the application account to apply the migration, or run the SQL scripts in MySQL Workbench first and then use an account limited to the required application DML operations.
+The application requires MySQL Server 8 and the `music_player_db` database. `mvn test` does not require MySQL. For a fresh install, create the database and run `database/000_initial_schema.sql` first; the application account then needs SELECT/INSERT/UPDATE/DELETE and schema-migration privileges (CREATE/ALTER/INDEX/REFERENCES) for startup migrations and seed data. Step-by-step source download and setup instructions are in `README.md`.
 
 ### Database Setup
 
 1. Rotate the database password previously embedded in the project. Create a dedicated MySQL account; do not use `root` for normal runs. For migration/bootstrap, the account needs the migration privileges (CREATE/ALTER/INDEX/REFERENCES) plus SELECT/INSERT/UPDATE/DELETE. After the schema is migrated, use a runtime account with only the required DML privileges.
 2. Set `MUSIC_DB_URL` to `jdbc:mysql://localhost:3306/music_player_db`, and set `MUSIC_DB_USER` and `MUSIC_DB_PASSWORD`. The application reads process environment variables first, then falls back to a `.env` file in the project working directory. Copy `.env.example` to `.env` and set your local values there; `.env` is ignored by Git. The same lookup applies to the optional `MUSIC_BOOTSTRAP_ADMIN_*` settings. Remove those bootstrap entries after the initial administrator has been created.
-3. If running the SQL seed manually, select `music_player_db` in MySQL Workbench and execute `database/001_auth_and_history.sql`, then `database/002_seed_songs.sql`. They do not drop or recreate tables. The Java startup migrator applies the separate additive public-playlist schema migration and idempotently creates the five shared playlists.
+3. For a new empty database, select `music_player_db` and execute `database/000_initial_schema.sql` to create the required base tables. On app startup, the Java migrator applies authentication/history and public-playlist schema changes, seeds missing catalogue songs, and idempotently creates the five shared playlists. If applying SQL manually, run `database/001_auth_and_history.sql` after the initial schema, then `database/002_seed_songs.sql`; neither script drops or recreates tables. The Java startup migrator still applies the separate public-playlist schema migration.
 4. To provision the initial admin, set `MUSIC_BOOTSTRAP_ADMIN_USERNAME=admin`, `MUSIC_BOOTSTRAP_ADMIN_EMAIL` to an email you control, and `MUSIC_BOOTSTRAP_ADMIN_PASSWORD` to a unique, strong initial password for the first app launch. Do not use shared or example passwords. After initialization, remove the bootstrap variables. On first login, the app requires a new password.
 5. Registration creates normal USER accounts. Do not grant roles by changing the signup form; only a database administrator should provision or change ADMIN roles.
 
