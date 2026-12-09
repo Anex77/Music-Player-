@@ -649,9 +649,8 @@
 
 .algorithm-result {
     -fx-text-fill: #d6c6ee;
-    -fx-font-family: "Consolas";
-    -fx-font-size: 11px;
-    -fx-line-spacing: 4px;
+    -fx-font-size: 11.5px;
+    -fx-line-spacing: 5px;
 }
 
 .admin-stats {
@@ -812,6 +811,18 @@
 .auth-message {
     -fx-text-fill: #c4b8db;
     -fx-font-size: 11px;
+}
+
+.auth-note {
+    -fx-text-fill: #a9a5c2;
+    -fx-font-size: 10px;
+    -fx-line-spacing: 3px;
+    -fx-padding: 11px 13px;
+    -fx-background-color: #141629cc;
+    -fx-background-radius: 11;
+    -fx-border-color: #332e50;
+    -fx-border-radius: 11;
+    -fx-border-width: 1px;
 }
 
 .volume-control {

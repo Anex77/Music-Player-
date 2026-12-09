@@ -117,8 +117,8 @@ public class AuthenticationService {
             throw new IllegalArgumentException("Username must be 3–50 characters: letters, digits, dot, underscore, or hyphen.");
         }
         if (email == null || email.trim().length() > 100
-                || !email.trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
-            throw new IllegalArgumentException("Enter a valid email address of at most 100 characters.");
+                || !email.trim().matches("(?i)^[A-Za-z0-9._%+-]+@gmail\\.com$")) {
+            throw new IllegalArgumentException("Enter a Gmail address ending with @gmail.com.");
         }
         if (password == null || password.length < 8) {
             throw new IllegalArgumentException("Password must contain at least 8 characters.");

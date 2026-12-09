@@ -453,12 +453,18 @@ public class MusicPlayerApplication extends Application {
         title.getStyleClass().add("auth-title");
         Label subtitle = new Label("Sign in to continue to your music.");
         subtitle.getStyleClass().add("auth-subtitle");
+        Label playbackNote = new Label(
+                "This is a learning project, so songs can be browsed, liked and organised into playlists — "
+                        + "but audio playback is not available. Try the Algorithm Lab to see the data structures "
+                        + "and algorithms in action.");
+        playbackNote.getStyleClass().add("auth-note");
+        playbackNote.setWrapText(true);
         Label usernameLabel = new Label("USERNAME OR EMAIL");
         usernameLabel.getStyleClass().add("auth-field-label");
         Label passwordLabel = new Label("PASSWORD");
         passwordLabel.getStyleClass().add("auth-field-label");
         VBox card = new VBox(14, title, subtitle, usernameLabel, username, passwordLabel,
-                passwordRow, loginButton, signupButton, authMessage);
+                passwordRow, loginButton, signupButton, authMessage, playbackNote);
         card.getStyleClass().add("auth-card");
         card.setMaxWidth(480);
         showAuthenticationPanel(card, username);
@@ -539,7 +545,7 @@ public class MusicPlayerApplication extends Application {
         username.setPromptText("Username");
         username.getStyleClass().add("auth-input");
         TextField email = new TextField();
-        email.setPromptText("Email address");
+        email.setPromptText("you@gmail.com");
         email.getStyleClass().add("auth-input");
         PasswordField password = new PasswordField();
         password.setPromptText("Password (at least 8 characters)");
@@ -590,6 +596,11 @@ public class MusicPlayerApplication extends Application {
             }
             if (email.getText().isBlank()) {
                 message.setText("Enter your email address.");
+                email.requestFocus();
+                return;
+            }
+            if (!email.getText().trim().matches("(?i)^[A-Za-z0-9._%+-]+@gmail\\.com$")) {
+                message.setText("Enter a Gmail address ending with @gmail.com.");
                 email.requestFocus();
                 return;
             }
@@ -1788,7 +1799,8 @@ public class MusicPlayerApplication extends Application {
         detail.getStyleClass().add("card-subtitle");
         detail.setWrapText(true);
         intro.getChildren().addAll(mark, new VBox(6, heading, detail));
-        algorithmResultLabel = new Label("Choose an algorithm, enter its input if needed, then run it.");
+        algorithmResultLabel = new Label("Choose an algorithm, enter its input if needed, then run it. "
+                + "A short, plain-English explanation of how it works will appear here.");
         algorithmResultLabel.getStyleClass().add("algorithm-result");
         algorithmResultLabel.setWrapText(true);
         content.getChildren().addAll(intro, algorithmResultLabel,
@@ -2221,20 +2233,29 @@ public class MusicPlayerApplication extends Application {
             case "BST Inorder" -> {
                 List<Song> result = songBST.inOrderTraversal();
                 algorithmResultSongs.setAll(result);
-                displayAlgorithmResult(input, formatSongs(result),
-                        "Visits left subtree, node, then right subtree. O(n) time; O(h) recursion space.");
+                displayAlgorithmResult(
+                        result.size() + " songs, listed from the smallest Song ID to the largest.",
+                        "A binary search tree keeps smaller IDs on the left and larger IDs on the right. "
+                                + "An in-order walk reads the left side first, then the song itself, then the right side. "
+                                + "Because the smallest ID is always handled first, the songs come out sorted by ID.");
             }
             case "BST Preorder" -> {
                 List<Song> result = songBST.preOrderTraversal();
                 algorithmResultSongs.setAll(result);
-                displayAlgorithmResult(input, formatSongs(result),
-                        "Visits node, left subtree, then right subtree. O(n) time; O(h) recursion space.");
+                displayAlgorithmResult(
+                        result.size() + " songs, with each parent listed before its children.",
+                        "Pre-order reads the current song first, then walks down the left side, then the right side. "
+                                + "It is useful when you want to copy or draw the tree from the top down, because "
+                                + "every parent is seen before its children.");
             }
             case "BST Postorder" -> {
                 List<Song> result = songBST.postOrderTraversal();
                 algorithmResultSongs.setAll(result);
-                displayAlgorithmResult(input, formatSongs(result),
-                        "Visits left subtree, right subtree, then node. O(n) time; O(h) recursion space.");
+                displayAlgorithmResult(
+                        result.size() + " songs, with each child listed before its parent.",
+                        "Post-order walks down the left side, then the right side, and saves the current song "
+                                + "for last. It is the usual choice when deleting a tree, because a child is "
+                                + "always handled before its parent.");
             }
             case "BST Search by Song ID" -> runBstSearch(input);
             case "Graph BFS", "Graph DFS" -> runGraphTraversal(selection);
@@ -2244,10 +2265,12 @@ public class MusicPlayerApplication extends Application {
                 if (result.song() != null) {
                     algorithmResultSongs.add(result.song());
                 }
-                displayAlgorithmResult(input,
-                        result.song() == null ? "No exact title match." : formatSong(result.song()),
-                        "Scanned titles in array order; " + result.comparisons()
-                                + " comparisons. O(n) time; O(1) extra space.");
+                displayAlgorithmResult(
+                        result.song() == null ? "No song title matched exactly."
+                                : "Matched: " + formatSong(result.song()),
+                        "Linear search checks the song titles one after another from the start of the list and "
+                                + "stops at the first exact match. It works on any order, but the more songs there "
+                                + "are, the more titles it may have to read.");
             }
             case "Binary Name Search" -> {
                 SongLibrary.SearchResult result = library
@@ -2256,36 +2279,42 @@ public class MusicPlayerApplication extends Application {
                 if (result.song() != null) {
                     algorithmResultSongs.add(result.song());
                 }
-                String preparation = result.sortPerformed()
-                        ? "Merge sort prepared the array first (O(n log n)). "
-                        : "The array was already sorted. ";
-                displayAlgorithmResult(input,
-                        result.song() == null ? "No exact title match." : formatSong(result.song()),
-                        preparation + "Binary search used " + result.comparisons()
-                                + " comparisons (O(log n)); O(1) search space.");
+                displayAlgorithmResult(
+                        result.song() == null ? "No song title matched exactly."
+                                : "Matched: " + formatSong(result.song()),
+                        "The titles are sorted first. Binary search opens the title in the middle: if the wanted "
+                                + "title comes earlier, the right half is ignored; if it comes later, the left half "
+                                + "is ignored. Half of the remaining songs disappear at every step, so it is much "
+                                + "faster than checking titles one by one.");
             }
             case "Merge Sort by Name" -> {
                 library.sortBySongName();
                 librarySongs.setAll(library.getSongs());
                 algorithmResultSongs.setAll(librarySongs);
-                displayAlgorithmResult(input, formatSongs(algorithmResultSongs),
-                        "Merge sort by title: O(n log n) time and O(n) auxiliary space.");
+                displayAlgorithmResult(
+                        algorithmResultSongs.size() + " songs sorted alphabetically by title.",
+                        "Merge sort keeps splitting the list in half until each pile holds a single song, then "
+                                + "merges the small piles back together in alphabetical order. Merging two sorted "
+                                + "piles is easy, so the whole library ends up sorted.");
             }
             case "Merge Sort by Artist" -> {
                 library.sortByArtistName();
                 librarySongs.setAll(library.getSongs());
                 algorithmResultSongs.setAll(librarySongs);
-                displayAlgorithmResult(input, formatSongs(algorithmResultSongs),
-                        "Merge sort by artist: O(n log n) time and O(n) auxiliary space. "
-                                + "Songs with the same artist keep their original relative order.");
+                displayAlgorithmResult(
+                        algorithmResultSongs.size() + " songs sorted by artist name.",
+                        "The list is split in half again and again, then rebuilt by merging the piles in artist "
+                                + "order. Songs by the same artist keep the order they had before, so the sort is "
+                                + "stable.");
             }
             case "Greedy Time-Limited Playlist" -> buildGreedyPlaylistPlan();
             case "Balanced Delimiters" -> {
                 boolean balanced = new ExpressionValidator()
                         .hasBalancedDelimiters(algorithmInput.getText());
-                displayAlgorithmResult(input, balanced ? "Balanced" : "Not balanced",
-                        "The stack pushes opening brackets and checks each closing bracket. "
-                                + "O(n) time and O(n) worst-case space.");
+                displayAlgorithmResult(balanced ? "Balanced" : "Not balanced",
+                        "Opening brackets are pushed onto a stack. When a closing bracket appears it must match "
+                                + "the bracket on top of the stack, which is then removed. If a closer arrives with "
+                                + "nothing to match, or brackets are left at the end, the expression is not balanced.");
             }
             default -> setStatus("Choose an algorithm to run.");
         }
@@ -2298,23 +2327,21 @@ public class MusicPlayerApplication extends Application {
         try {
             songId = Integer.parseInt(input);
         } catch (NumberFormatException exception) {
-            displayAlgorithmResult(input, "Enter a valid numeric Song ID.",
-                    "BST search compares the target ID at each tree node.");
+            displayAlgorithmResult("Enter a whole number to search by Song ID.",
+                    "Lookup starts at the top of the tree. At every song the target ID is compared with the "
+                            + "current ID: smaller goes left, larger goes right. Each step skips about half of the "
+                            + "remaining songs, so even a large library is searched in very few steps.");
             return;
         }
         Song found = songBST.search(songId);
         if (found != null) {
             algorithmResultSongs.add(found);
         }
-        displayAlgorithmResult(input, found == null ? "Song ID not found." : formatSong(found),
-                "Each comparison follows the smaller-ID left branch or larger-ID right branch. "
-                        + "Average O(log n), worst O(n) time; O(1) iterative search space.");
-    }
-
-    private String formatSongs(List<Song> songs) {
-        return songs.isEmpty() ? "No songs." : songs.stream()
-                .map(song -> song.getSongId() + " · " + song.getSongName())
-                .collect(java.util.stream.Collectors.joining("  →  "));
+        displayAlgorithmResult(
+                found == null ? "No song exists with ID " + songId + "." : "Found: " + formatSong(found),
+                "Lookup starts at the top of the tree. At every song the target ID is compared with the "
+                        + "current ID: smaller goes left, larger goes right. Each step skips about half of the "
+                        + "remaining songs, so even a large library is searched in very few steps.");
     }
 
     private String formatSong(Song song) {
@@ -2322,14 +2349,15 @@ public class MusicPlayerApplication extends Application {
                 + " — " + song.getArtistName();
     }
 
-    private void displayAlgorithmResult(String input, String output, String explanation) {
-        setStatus(output);
+    private void displayAlgorithmResult(String summary, String explanation) {
+        setStatus(summary);
         if (algorithmResultLabel != null) {
             algorithmResultLabel.setText("Algorithm: " + algorithmSelector.getValue()
-                    + System.lineSeparator() + "Input: "
-                    + (input.isBlank() ? "(none)" : input)
-                    + System.lineSeparator() + "Output: " + output
-                    + System.lineSeparator() + "How it works: " + explanation);
+                    + System.lineSeparator() + System.lineSeparator()
+                    + "Result: " + summary
+                    + System.lineSeparator() + System.lineSeparator()
+                    + "How it works" + System.lineSeparator()
+                    + explanation);
         }
     }
 
@@ -2338,8 +2366,10 @@ public class MusicPlayerApplication extends Application {
         try {
             timeLimitSeconds = Integer.parseInt(algorithmInput.getText().trim());
         } catch (NumberFormatException exception) {
-            displayAlgorithmResult(algorithmInput.getText(), "Invalid time limit.",
-                    "Enter a non-negative whole number of seconds.");
+            displayAlgorithmResult("Enter a non-negative whole number of seconds.",
+                    "A greedy algorithm takes the best-looking option right now without planning ahead. Here it "
+                            + "keeps choosing the shortest song that still fits inside the time limit, which fits "
+                            + "the largest number of songs into the time available.");
             return;
         }
 
@@ -2351,15 +2381,17 @@ public class MusicPlayerApplication extends Application {
             int minutes = plan.totalDurationSeconds() / 60;
             int seconds = plan.totalDurationSeconds() % 60;
             String total = minutes + ":" + String.format(Locale.ROOT, "%02d", seconds);
-            displayAlgorithmResult(algorithmInput.getText(),
-                    greedyPlaylistSelection.size() + " songs · " + total + " total · "
-                            + formatSongs(greedyPlaylistSelection),
-                    "Chooses shortest songs first, maximizing the number of tracks when every track "
-                            + "has equal value. O(n log n) time, O(n) extra space. "
-                            + "This is a plan until you explicitly save it to a playlist.");
+            displayAlgorithmResult(
+                    greedyPlaylistSelection.size() + " songs chosen · " + total + " total.",
+                    "A greedy algorithm takes the best-looking option right now without planning ahead. Here it "
+                            + "keeps choosing the shortest song that still fits inside the time limit, which fits "
+                            + "the largest number of songs into the time available. This plan is only saved when "
+                            + "you choose to save it to a playlist.");
         } catch (IllegalArgumentException exception) {
-            displayAlgorithmResult(algorithmInput.getText(), "No playlist plan.",
-                    exception.getMessage());
+            displayAlgorithmResult("No playlist plan.",
+                    "A greedy algorithm takes the best-looking option right now without planning ahead. Here it "
+                            + "keeps choosing the shortest song that still fits inside the time limit, which fits "
+                            + "the largest number of songs into the time available.");
         }
 
         updateGreedyPlanButton();
@@ -2432,14 +2464,26 @@ public class MusicPlayerApplication extends Application {
         algorithmResultSongs.setAll(traversal);
 
         if (traversal.isEmpty()) {
-            displayAlgorithmResult(algorithmInput.getText(), "No song exists with Song ID " + startSongId + ".",
-                    "BFS uses a queue; DFS explores graph neighbors before backtracking. O(V + E) time.");
+            displayAlgorithmResult("No song exists with Song ID " + startSongId + ".",
+                    ("Graph BFS".equals(traversalName)
+                            ? "Breadth-first search starts from one song and visits every direct neighbour first, "
+                                    + "then their neighbours, like ripples spreading out. A queue decides which "
+                                    + "song is visited next. "
+                            : "Depth-first search follows one chain of connected songs as far as it can go, then "
+                                    + "steps back and tries the next branch. A stack (or recursion) remembers where "
+                                    + "it has been. ")
+                            + "Songs are linked when they share an artist or album.");
         } else {
-            String structure = "Graph BFS".equals(traversalName)
-                    ? "BFS uses a queue and visits neighbors level by level."
-                    : "DFS uses a stack/recursion to explore one path before backtracking.";
-            displayAlgorithmResult(algorithmInput.getText(), formatSongs(traversal),
-                    structure + " Edges connect songs sharing an artist or album. O(V + E) time.");
+            displayAlgorithmResult(
+                    traversal.size() + " songs reachable from Song ID " + startSongId + ".",
+                    ("Graph BFS".equals(traversalName)
+                            ? "Breadth-first search starts from one song and visits every direct neighbour first, "
+                                    + "then their neighbours, like ripples spreading out. A queue decides which "
+                                    + "song is visited next. "
+                            : "Depth-first search follows one chain of connected songs as far as it can go, then "
+                                    + "steps back and tries the next branch. A stack (or recursion) remembers where "
+                                    + "it has been. ")
+                            + "Songs are linked when they share an artist or album.");
         }
     }
 

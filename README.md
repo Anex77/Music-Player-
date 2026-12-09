@@ -13,6 +13,20 @@ Install these before setting up the project:
 
 The first Maven build downloads the Java libraries declared in `pom.xml` (JavaFX, MySQL Connector/J, jBCrypt, and test-only JUnit) from Maven Central. You do not need to download these libraries separately. A network connection is required the first time.
 
+## Prepare the Windows environment
+
+1. Install **JDK 20**. In Windows Environment Variables, set `JAVA_HOME` to the JDK installation folder (the folder containing `bin`), then add `%JAVA_HOME%\bin` to `Path`.
+2. Install **Apache Maven 3.8+** and add its `bin` folder to `Path`.
+3. Install **MySQL Server 8** and start its service. MySQL Workbench is optional.
+4. Open a new PowerShell window and verify the tools are available:
+
+   ```powershell
+   java -version
+   mvn -version
+   ```
+
+   Confirm Java reports version 20 and Maven reports a Java 20 runtime. If either command is not recognized, check `JAVA_HOME` and `Path`, then open a new terminal.
+
 ## Download the source
 
 Choose one method:
@@ -60,9 +74,10 @@ In PowerShell, from the project folder, copy the example configuration:
 
 ```powershell
 Copy-Item .env.example .env
+notepad .env
 ```
 
-Edit `.env` and set `MUSIC_DB_USER` and `MUSIC_DB_PASSWORD` to the MySQL account you created. `MUSIC_DB_URL` defaults to `jdbc:mysql://localhost:3306/music_player_db`; change it if your MySQL server uses a different host, port, or database. Keep `.env` private; it is excluded from Git.
+In `.env`, replace the example values with the local MySQL account you created: set `MUSIC_DB_USER` and `MUSIC_DB_PASSWORD`, and set `MUSIC_DB_URL` if your server uses a different host, port, or database. The sample values in `.env.example` are placeholders, not working credentials. Keep `.env` private; it is excluded from Git. Do not paste real credentials into source files, screenshots, or documentation. Environment variables already set in Windows take precedence over values in `.env`.
 
 To create an initial administrator on the first application launch, also set `MUSIC_BOOTSTRAP_ADMIN_USERNAME`, `MUSIC_BOOTSTRAP_ADMIN_EMAIL`, and `MUSIC_BOOTSTRAP_ADMIN_PASSWORD` in `.env`. Use a unique password of at least 8 characters. The administrator must change this temporary password at first login. Remove the three bootstrap settings after the administrator has been created. Admin setup is optional; users can register through the app without it.
 
